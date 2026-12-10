@@ -1,0 +1,41 @@
+{
+  "handoverNo": "HJ-0001",
+  "releaseId": "rel-old-lock-3.4.21",
+  "label": "旧依赖锁文件生产发布",
+  "kind": "old",
+  "buildTag": "OLD-LOCK-VUE-3.4.21",
+  "lockFileUrl": "/releases/locks/old.package-lock.json",
+  "lockFileName": "old.package-lock.json",
+  "lockSha256": "17f4f2343ce66ebb7adde8c904d14cf42c016ead72f54ff0d74fc29be4d28c5f",
+  "lockedDependencies": {
+    "vue": "3.4.21"
+  },
+  "builtAt": "2026-12-09T18:00:00+08:00",
+  "scopeNote": "原构建：按 old.package-lock.json 锁定依赖构建，工作台应用脚本与图册/剖面脚本均带旧锁构建标记。",
+  "stages": {
+    "workbench-open": {
+      "stageLabel": "工作台首开",
+      "page": "/releases/old/index.html",
+      "script": "/releases/old/app.js",
+      "scriptName": "app.js",
+      "role": "workbench-app",
+      "expectBuildTag": "OLD-LOCK-VUE-3.4.21"
+    },
+    "album-open": {
+      "stageLabel": "图册首开",
+      "page": "/releases/old/desk.html",
+      "script": "/releases/old/desk.js",
+      "scriptName": "desk.js",
+      "role": "album",
+      "expectBuildTag": "OLD-LOCK-VUE-3.4.21"
+    },
+    "route-click": {
+      "stageLabel": "点击沿线",
+      "page": "/releases/old/desk.html",
+      "script": "/releases/old/profile.js",
+      "scriptName": "profile.js",
+      "role": "profile",
+      "expectBuildTag": "OLD-LOCK-VUE-3.4.21"
+    }
+  }
+}

@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
+    "build:releases": "node scripts/build-releases.mjs",
     "preview": "vite preview",
+    "handover:api": "node ../backend/handover-server.mjs",
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {

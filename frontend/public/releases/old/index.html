@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-release="rel-old-lock-3.4.21">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>资源拆包站 · 旧锁发布工作台</title>
+    <script src="../reporter.js"></script>
+    <script>
+      (function () {
+        if (window.__HO_REPORTER__) {
+          window.__HO_REPORTER__.start('workbench-open', {
+            url: '/releases/old/app.js',
+            scriptName: 'app.js',
+            role: 'workbench-app',
+            buildTag: 'OLD-LOCK-VUE-3.4.21',
+          })
+        }
+      })()
+    </script>
+    <style>
+      body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f4f6f2; color: #192e27; }
+      .bar { background: #173c32; color: #e7f0ea; padding: 14px 22px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+      .bar h1 { font-size: 18px; margin: 0; }
+      .bar a { color: #dce9cc; text-decoration: none; border: 1px solid #47705f; padding: 6px 12px; border-radius: 6px; font-size: 13px; }
+      main { max-width: 980px; margin: 28px auto; padding: 0 22px; }
+      .card { background: #fff; border: 1px solid #cfdbd5; border-radius: 12px; padding: 22px; margin-bottom: 16px; }
+      .badge { display: inline-block; background: #fdf3e3; color: #8a5a12; border: 1px solid #e6c98f; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-family: ui-monospace, monospace; }
+      .kv { display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; font-size: 14px; margin-top: 12px; }
+      .kv dt { color: #50665e; }
+      .kv dd { margin: 0; font-family: ui-monospace, monospace; }
+      #app-marker { margin-top: 14px; font-size: 13px; color: #344e40; }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <h1>资源拆包站 · 工作台</h1>
+      <span class="badge" data-testid="release-build-badge" data-build-tag="OLD-LOCK-VUE-3.4.21">旧依赖锁文件发布 · vue 3.4.21</span>
+      <a href="./desk.html" data-testid="old-goto-album">查阅同名路线图册（旧版）</a>
+      <a href="/handover" data-testid="old-goto-handover">返回交接核验台</a>
+    </header>
+    <main>
+      <section class="card">
+        <h2 style="margin-top:0">工作台首开 · 应用脚本已到达</h2>
+        <p style="color:#50665e;font-size:14px;line-height:1.7">
+          本页面是交接号 <strong>HJ-0001</strong> 下按 <code>old.package-lock.json</code> 锁定依赖构建的旧生产发布。
+          浏览器首开本页时取得的应用脚本为 <code>app.js</code>，其构建标记与旧锁一致。
+        </p>
+        <dl class="kv">
+          <dt>发布编号</dt><dd data-testid="old-release-id">rel-old-lock-3.4.21</dd>
+          <dt>锁文件</dt><dd>/releases/locks/old.package-lock.json</dd>
+          <dt>锁定依赖</dt><dd>vue@3.4.21</dd>
+          <dt>应用脚本</dt><dd>/releases/old/app.js</dd>
+        </dl>
+        <div id="app-marker" data-testid="old-app-marker">应用脚本执行中…</div>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

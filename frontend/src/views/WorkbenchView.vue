@@ -33,6 +33,8 @@
       </ul>
     </details>
 
+    <VendorHandoverPanel v-if="meta.key === 'vendor'" />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -78,6 +80,29 @@
             >
               {{ action }}
             </button>
+            <template v-if="meta.key === 'vendor' && handoverVendorContext(row)">
+              <a
+                class="link"
+                :data-testid="`vendor-ho-open-${String(row['登记编号'])}`"
+                :href="handoverVendorHref(row)"
+                target="_blank"
+                rel="noopener"
+              >打开交接发布</a>
+              <RouterLink
+                class="link"
+                :to="`/handover?handover=HJ-0001&vendor=${encodeURIComponent(String(row['登记编号']))}`"
+                :data-testid="`vendor-ho-console-${row.id}`"
+              >交接核验台</RouterLink>
+            </template>
+            <template v-if="meta.key === 'entry' && String(row['登记编号'] ?? '').startsWith('ENTR-HO')">
+              <button
+                class="link"
+                type="button"
+                :data-testid="`entry-ho-dispatch-${row.id}`"
+                @click="dispatchHandoverEntry(row)"
+              >派发交接复查</button>
+              <RouterLink class="link" to="/handover" :data-testid="`entry-ho-console-${row.id}`">交接核验台</RouterLink>
+            </template>
           </td>
         </tr>
         <tr v-if="!rows.length">
@@ -128,6 +153,11 @@ import {
 import { domainFor } from '@/domain'
 import { listRows } from '@/data/local-store'
 import type { EntryRow } from '@/data/types'
+import { handoverService } from '@/handover/service'
+import { dispatchFromEntry as dispatchHandoverEntryEngine } from '@/handover/engine'
+import { buildReleasePageUrl } from '@/handover/urls'
+import { getWorkstationId } from '@/handover/workstation'
+import VendorHandoverPanel from '@/components/VendorHandoverPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
@@ -280,6 +310,47 @@ async function runAction(action: string, row: EntryRow) {
     await reload()
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : '操作失败'
+  }
+}
+
+// ===== 交接核验与供应商库/入口清单的衔接 =====
+
+function handoverVendorContext(row: EntryRow) {
+  const vendorNo = String(row['登记编号'] ?? '')
+  if (!vendorNo.startsWith('VEND-HO-')) return null
+  const handoverState = handoverService.getState()
+  const claim = handoverState.vendorClaims.find((item) => item.vendorNo === vendorNo)
+  const release = claim ? handoverState.releases.find((item) => item.releaseId === claim.releaseId) : undefined
+  const license = handoverState.licenses.find((item) => item.vendorNo === vendorNo)
+  if (!claim || !release) return null
+  return { claim, release, license }
+}
+
+function handoverVendorHref(row: EntryRow): string {
+  const context = handoverVendorContext(row)
+  if (!context) return '#'
+  return buildReleasePageUrl(
+    context.release,
+    context.claim.scope === 'workbench' ? 'workbench' : 'album',
+    getWorkstationId(),
+    context.license ? { lic: context.license.licenseId } : {},
+  )
+}
+
+async function dispatchHandoverEntry(row: EntryRow) {
+  errorMessage.value = ''
+  try {
+    const entryNo = String(row['登记编号'] ?? '')
+    await handoverService.bootstrap()
+    const outcome = dispatchHandoverEntryEngine(handoverService.getState(), {
+      entryNo,
+      workstationId: getWorkstationId(),
+    })
+    if (!outcome.result.ok) throw new Error(outcome.result.message)
+    await handoverService.commit(outcome.state)
+    window.location.assign('/handover')
+  } catch (error) {
+    errorMessage.value = error instanceof Error ? error.message : '交接复查派发失败'
   }
 }
 

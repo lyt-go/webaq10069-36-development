@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-12-10T07:46:13.076Z",
+  "handoverNo": "HJ-0001",
+  "releases": {
+    "old": {
+      "releaseId": "rel-old-lock-3.4.21",
+      "buildTag": "OLD-LOCK-VUE-3.4.21",
+      "lockFile": "old.package-lock.json",
+      "lockSha256": "17f4f2343ce66ebb7adde8c904d14cf42c016ead72f54ff0d74fc29be4d28c5f",
+      "lockfileVersion": 3,
+      "lockedDependencies": {
+        "vue": "3.4.21"
+      },
+      "lockedVueIntegrity": "sha512-5hjyV/jLEIKD/jYl4cavMcnzKwjMKohureP8ejn3hhEjwhWIhWeuzL2kJAjzl/WyVsgPY56Sy4Z40C3lVshxXA==",
+      "stages": [
+        {
+          "stage": "workbench-open",
+          "script": "/releases/old/app.js",
+          "bytes": 1051,
+          "sha256": "f616bda70e660752a0ae4a82d40fcbd1b6a9890fc53c3e742f063a90a7e26a48",
+          "buildTag": "OLD-LOCK-VUE-3.4.21"
+        },
+        {
+          "stage": "album-open",
+          "script": "/releases/old/desk.js",
+          "bytes": 1561,
+          "sha256": "8e8fda12adc4aa7c67aed09f1e5144706b8cbdb6a575bf7face6e6299168363e",
+          "buildTag": "OLD-LOCK-VUE-3.4.21"
+        },
+        {
+          "stage": "route-click",
+          "script": "/releases/old/profile.js",
+          "bytes": 1245,
+          "sha256": "2b6066ce1af0e489afb2b44055ba9d37f929627cb6601d945613836cd5dd760a",
+          "buildTag": "OLD-LOCK-VUE-3.4.21"
+        }
+      ]
+    },
+    "new": {
+      "releaseId": "rel-new-lock-3.5.13",
+      "buildTag": "NEW-LOCK-VUE-3.5.13",
+      "lockFile": "new.package-lock.json",
+      "lockSha256": "50e24bdc265f72f3ed4389d3e473b4cc879d0226795f23090175f75b5cd06e34",
+      "lockfileVersion": 3,
+      "lockedDependencies": {
+        "vue": "3.5.13"
+      },
+      "lockedVueIntegrity": "sha512-wmeiSMxkZCSc+PM2w2VRsOYAZC8GdipNFRTsLSfodVqI9mbejKeXEGr8SckuLnrQPGe3oJN5c3K0vpoU9q/wCQ==",
+      "stages": [
+        {
+          "stage": "workbench-open",
+          "script": "/releases/new/app.js",
+          "bytes": 973,
+          "sha256": "a13ff0a05dd1c7cd223edfc819ccda12f9b6f4ddfa68e3e98e63066f76f255f3",
+          "buildTag": "NEW-LOCK-VUE-3.5.13"
+        },
+        {
+          "stage": "album-open",
+          "script": "/releases/new/desk.js",
+          "bytes": 1370,
+          "sha256": "a6372c3ffe5d158d72e90aabadfbdc7f22d775af6e468fb855990d8e477e9aab",
+          "buildTag": "NEW-LOCK-VUE-3.5.13"
+        },
+        {
+          "stage": "route-click",
+          "script": "/releases/new/profile.js",
+          "bytes": 1233,
+          "sha256": "ca1d848f4743b7b4e55e7483a189d701da324480ae2cd12eca3c2f84600cce0d",
+          "buildTag": "NEW-LOCK-VUE-3.5.13"
+        }
+      ]
+    }
+  },
+  "sharedReporter": {
+    "script": "/releases/reporter.js",
+    "sha256": "06ad73855d9311ec797748f75a7f8feefab25fbb6d2aad074b9cdff35fe20dfb"
+  }
+}

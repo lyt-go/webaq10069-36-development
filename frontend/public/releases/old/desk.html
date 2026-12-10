@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-release="rel-old-lock-3.4.21">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场路线图册 · 旧锁发布</title>
+    <script src="../reporter.js"></script>
+    <script>
+      // 图册首开：desk.js 这个图册脚本随页面模块加载取得。
+      // 在 head 解析阶段（desk.js 标签出现之前）同步落一条 access-started，
+      // 使“图册首开请求已发出、响应尚未返回”的在途状态可被交接台核验。
+      (function () {
+        if (window.__HO_REPORTER__) {
+          window.__HO_REPORTER__.start('album-open', {
+            url: '/releases/old/desk.js',
+            scriptName: 'desk.js',
+            role: 'album',
+            buildTag: 'OLD-LOCK-VUE-3.4.21',
+          })
+        }
+      })()
+    </script>
+    <style>
+      body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f4f6f2; color: #192e27; }
+      nav { background: #173c32; padding: 12px 22px; }
+      nav a { color: #dce9cc; text-decoration: none; font-size: 13px; margin-right: 16px; }
+      main { max-width: 860px; margin: 26px auto; padding: 0 22px; }
+      h1 { margin: 0 0 6px; font-size: 26px; }
+      .sub { color: #50665e; font-size: 14px; margin: 0 0 16px; }
+      .badge { display: inline-block; background: #fdf3e3; color: #8a5a12; border: 1px solid #e6c98f; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-family: ui-monospace, monospace; margin-bottom: 14px; }
+      #open { min-height: 42px; padding: 8px 18px; border-radius: 8px; border: 1px solid #175849; background: #175849; color: #fff; font-size: 14px; cursor: pointer; }
+      #profile { margin-top: 18px; background: #fff; border: 1px solid #cfdbd5; border-radius: 12px; padding: 16px 20px; min-height: 60px; }
+      #profile ol { margin: 0; padding-left: 22px; line-height: 2; font-size: 15px; }
+      .profile-tag { font-size: 12px; color: #8a5a12; font-family: ui-monospace, monospace; margin-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="./index.html" data-testid="old-album-goto-workbench">返回旧工作台</a>
+      <a href="/" data-testid="old-album-goto-station">返回资源拆包站工作台</a>
+    </nav>
+    <main>
+      <h1>现场路线图册</h1>
+      <p class="sub">北岭步道 · 三段观察路线（同名图册 · 旧依赖锁构建）</p>
+      <span class="badge" data-testid="release-build-badge" data-build-tag="OLD-LOCK-VUE-3.4.21">旧依赖锁文件发布 · vue 3.4.21</span>
+      <div>
+        <button id="open" type="button" data-testid="open-profile-old">查看沿线剖面</button>
+      </div>
+      <section id="profile" aria-live="polite" data-testid="profile-panel-old"></section>
+    </main>
+    <script type="module" src="./desk.js"></script>
+  </body>
+</html>

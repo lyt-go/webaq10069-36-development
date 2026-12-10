@@ -1,0 +1,41 @@
+{
+  "handoverNo": "HJ-0001",
+  "releaseId": "rel-new-lock-3.5.13",
+  "label": "新依赖锁文件生产发布",
+  "kind": "new",
+  "buildTag": "NEW-LOCK-VUE-3.5.13",
+  "lockFileUrl": "/releases/locks/new.package-lock.json",
+  "lockFileName": "new.package-lock.json",
+  "lockSha256": "50e24bdc265f72f3ed4389d3e473b4cc879d0226795f23090175f75b5cd06e34",
+  "lockedDependencies": {
+    "vue": "3.5.13"
+  },
+  "builtAt": "2026-12-10T05:30:00+08:00",
+  "scopeNote": "新构建：维护人更换依赖后按 new.package-lock.json 重新构建；三阶段脚本均带新锁构建标记，与旧发布可同时实际访问。",
+  "stages": {
+    "workbench-open": {
+      "stageLabel": "工作台首开",
+      "page": "/releases/new/index.html",
+      "script": "/releases/new/app.js",
+      "scriptName": "app.js",
+      "role": "workbench-app",
+      "expectBuildTag": "NEW-LOCK-VUE-3.5.13"
+    },
+    "album-open": {
+      "stageLabel": "图册首开",
+      "page": "/releases/new/desk.html",
+      "script": "/releases/new/desk.js",
+      "scriptName": "desk.js",
+      "role": "album",
+      "expectBuildTag": "NEW-LOCK-VUE-3.5.13"
+    },
+    "route-click": {
+      "stageLabel": "点击沿线",
+      "page": "/releases/new/desk.html",
+      "script": "/releases/new/profile.js",
+      "scriptName": "profile.js",
+      "role": "profile",
+      "expectBuildTag": "NEW-LOCK-VUE-3.5.13"
+    }
+  }
+}

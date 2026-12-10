@@ -135,6 +135,26 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "id": 5, "status": "草稿", "pending": true, "abnormal": false,
       "库名": "pinia", "版号": "2.3.1", "按需状态": "全量引入",
       "登记编号": "VEND-0005", "负责人": "李四", "生效版本": "2.4.0-beta1", "附注": "状态管理库升级检查中"
+    },
+    {
+      "id": 6, "status": "已确认", "pending": false, "abnormal": false,
+      "库名": "chunk-station-old-workbench", "版号": "3.4.21", "按需状态": "全量引入",
+      "登记编号": "VEND-HO-OLD-WB", "负责人": "张三", "生效版本": "HJ-0001", "附注": "交接号HJ-0001旧锁发布·旧工作台应用脚本许可已经领用（/releases/old）"
+    },
+    {
+      "id": 7, "status": "已确认", "pending": false, "abnormal": false,
+      "库名": "chunk-station-old-album", "版号": "3.4.21", "按需状态": "按需引入",
+      "登记编号": "VEND-HO-OLD-ALBUM", "负责人": "李四", "生效版本": "HJ-0001", "附注": "交接号HJ-0001旧版图册许可已经领用：图册desk.js首开、沿线profile.js点击取得"
+    },
+    {
+      "id": 8, "status": "已确认", "pending": false, "abnormal": false,
+      "库名": "chunk-station-new-workbench", "版号": "3.5.13", "按需状态": "全量引入",
+      "登记编号": "VEND-HO-NEW-WB", "负责人": "张三", "生效版本": "HJ-0001", "附注": "交接号HJ-0001更换依赖后按新锁构建的新工作台发布（/releases/new）"
+    },
+    {
+      "id": 9, "status": "已确认", "pending": false, "abnormal": false,
+      "库名": "chunk-station-new-album", "版号": "3.5.13", "按需状态": "按需引入",
+      "登记编号": "VEND-HO-NEW-ALBUM", "负责人": "李四", "生效版本": "HJ-0001", "附注": "交接号HJ-0001新版同名图册；新工作位须自行打开新版图册取证"
     }
   ],
   "entry": [
@@ -162,6 +182,16 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "id": 5, "status": "草稿", "pending": true, "abnormal": false,
       "入口路径": "/reports/chunk", "挂载路由": "/reports/chunk-analysis", "首次加载": "懒加载",
       "登记编号": "ENTR-0005", "负责人": "赵六", "生效版本": "2.5.0-alpha", "附注": "拆包报告入口，新添页面"
+    },
+    {
+      "id": 6, "status": "已确认", "pending": false, "abnormal": false,
+      "入口路径": "/releases/old/index.html", "挂载路由": "/releases/old/desk.html", "首次加载": "首次加载",
+      "登记编号": "ENTR-HO-OLD", "负责人": "张三", "生效版本": "HJ-0001", "附注": "交接号HJ-0001旧发布入口，派发DSP-HJ0001-OLD核对工作台首开/图册首开/点击沿线"
+    },
+    {
+      "id": 7, "status": "已确认", "pending": false, "abnormal": false,
+      "入口路径": "/releases/new/index.html", "挂载路由": "/releases/new/desk.html", "首次加载": "按需加载",
+      "登记编号": "ENTR-HO-NEW", "负责人": "李四", "生效版本": "HJ-0001", "附注": "交接号HJ-0001新发布入口，派发DSP-HJ0001-NEW；新工作位自行打开新版图册"
     }
   ],
   "dynamic": [

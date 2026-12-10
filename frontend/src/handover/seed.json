@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "handover": {
+    "handoverNo": "HJ-0001",
+    "title": "北岭路线图册 · 依赖切换交接",
+    "status": "交接核验进行中",
+    "maintainer": "维护人 周衡",
+    "successor": "接班人 林接",
+    "handler": "经办人 陈办",
+    "changedAt": "2026-12-10T05:40:00+08:00",
+    "dependencyChange": {
+      "from": { "vue": "3.4.21" },
+      "to": { "vue": "3.5.13" },
+      "note": "维护人按旧锁完成原发布后更换 vue 锁定版本，依据新锁重新构建新发布；同一交接号下两份发布均可实际访问。"
+    }
+  },
+  "workstations": [
+    {
+      "workstationId": "WS-LEAD-0001",
+      "name": "接班人工位（原领用记录所在工作位）",
+      "role": "successor",
+      "note": "已接收旧工作台、旧图册许可信号"
+    },
+    {
+      "workstationId": "WS-NEW-0002",
+      "name": "新工作位（从未接收过旧许可信号）",
+      "role": "newcomer",
+      "note": "全新浏览器工作位，无任何旧许可信号"
+    }
+  ],
+  "releases": [
+    {
+      "handoverNo": "HJ-0001",
+      "releaseId": "rel-old-lock-3.4.21",
+      "label": "旧依赖锁文件生产发布",
+      "kind": "old",
+      "buildTag": "OLD-LOCK-VUE-3.4.21",
+      "lockFileUrl": "/releases/locks/old.package-lock.json",
+      "lockFileName": "old.package-lock.json",
+      "lockSha256": "17f4f2343ce66ebb7adde8c904d14cf42c016ead72f54ff0d74fc29be4d28c5f",
+      "lockedDependencies": { "vue": "3.4.21" },
+      "builtAt": "2026-12-09T18:00:00+08:00",
+      "scopeNote": "原来构建：按 old.package-lock.json 锁定依赖构建；工作台首开取得 app.js，图册首开取得 desk.js，点击沿线才取得 profile.js。",
+      "stages": {
+        "workbench-open": {
+          "stageLabel": "工作台首开",
+          "page": "/releases/old/index.html",
+          "script": "/releases/old/app.js",
+          "scriptName": "app.js",
+          "role": "workbench-app",
+          "expectBuildTag": "OLD-LOCK-VUE-3.4.21"
+        },
+        "album-open": {
+          "stageLabel": "图册首开",
+          "page": "/releases/old/desk.html",
+          "script": "/releases/old/desk.js",
+          "scriptName": "desk.js",
+          "role": "album",
+          "expectBuildTag": "OLD-LOCK-VUE-3.4.21"
+        },
+        "route-click": {
+          "stageLabel": "点击沿线",
+          "page": "/releases/old/desk.html",
+          "script": "/releases/old/profile.js",
+          "scriptName": "profile.js",
+          "role": "profile",
+          "expectBuildTag": "OLD-LOCK-VUE-3.4.21"
+        }
+      }
+    },
+    {
+      "handoverNo": "HJ-0001",
+      "releaseId": "rel-new-lock-3.5.13",
+      "label": "新依赖锁文件生产发布",
+      "kind": "new",
+      "buildTag": "NEW-LOCK-VUE-3.5.13",
+      "lockFileUrl": "/releases/locks/new.package-lock.json",
+      "lockFileName": "new.package-lock.json",
+      "lockSha256": "50e24bdc265f72f3ed4389d3e473b4cc879d0226795f23090175f75b5cd06e34",
+      "lockedDependencies": { "vue": "3.5.13" },
+      "builtAt": "2026-12-10T05:30:00+08:00",
+      "scopeNote": "新依赖构建：按 new.package-lock.json 重新构建；三阶段脚本均带新锁标记，新工作位必须自己打开新版图册取得证据。",
+      "stages": {
+        "workbench-open": {
+          "stageLabel": "工作台首开",
+          "page": "/releases/new/index.html",
+          "script": "/releases/new/app.js",
+          "scriptName": "app.js",
+          "role": "workbench-app",
+          "expectBuildTag": "NEW-LOCK-VUE-3.5.13"
+        },
+        "album-open": {
+          "stageLabel": "图册首开",
+          "page": "/releases/new/desk.html",
+          "script": "/releases/new/desk.js",
+          "scriptName": "desk.js",
+          "role": "album",
+          "expectBuildTag": "NEW-LOCK-VUE-3.5.13"
+        },
+        "route-click": {
+          "stageLabel": "点击沿线",
+          "page": "/releases/new/desk.html",
+          "script": "/releases/new/profile.js",
+          "scriptName": "profile.js",
+          "role": "profile",
+          "expectBuildTag": "NEW-LOCK-VUE-3.5.13"
+        }
+      }
+    }
+  ],
+  "vendorClaims": [
+    {
+      "vendorNo": "VEND-HO-OLD-WB",
+      "rowId": 6,
+      "library": "chunk-station-old-workbench",
+      "version": "3.4.21",
+      "demandStatus": "全量引入",
+      "releaseId": "rel-old-lock-3.4.21",
+      "scope": "workbench",
+      "scopeLabel": "旧工作台",
+      "status": "已确认",
+      "claimed": true,
+      "claimedAt": "2026-12-09T18:20:00+08:00",
+      "owner": "张三",
+      "note": "HJ-0001 旧锁发布·旧工作台应用脚本许可已经领用"
+    },
+    {
+      "vendorNo": "VEND-HO-OLD-ALBUM",
+      "rowId": 7,
+      "library": "chunk-station-old-album",
+      "version": "3.4.21",
+      "demandStatus": "按需引入",
+      "releaseId": "rel-old-lock-3.4.21",
+      "scope": "album",
+      "scopeLabel": "旧图册",
+      "status": "已确认",
+      "claimed": true,
+      "claimedAt": "2026-12-09T18:22:00+08:00",
+      "owner": "李四",
+      "note": "HJ-0001 旧版图册许可已经领用（图册脚本 desk.js 与沿线剖面 profile.js）"
+    },
+    {
+      "vendorNo": "VEND-HO-NEW-WB",
+      "rowId": 8,
+      "library": "chunk-station-new-workbench",
+      "version": "3.5.13",
+      "demandStatus": "全量引入",
+      "releaseId": "rel-new-lock-3.5.13",
+      "scope": "workbench",
+      "scopeLabel": "新工作台",
+      "status": "已确认",
+      "claimed": true,
+      "claimedAt": "2026-12-10T05:50:00+08:00",
+      "owner": "张三",
+      "note": "HJ-0001 新锁发布·新工作台供应记录已确认"
+    },
+    {
+      "vendorNo": "VEND-HO-NEW-ALBUM",
+      "rowId": 9,
+      "library": "chunk-station-new-album",
+      "version": "3.5.13",
+      "demandStatus": "按需引入",
+      "releaseId": "rel-new-lock-3.5.13",
+      "scope": "album",
+      "scopeLabel": "新图册",
+      "status": "已确认",
+      "claimed": true,
+      "claimedAt": "2026-12-10T05:52:00+08:00",
+      "owner": "李四",
+      "note": "HJ-0001 新版图册供应记录已确认；新工作位须自行打开新版图册取证"
+    }
+  ],
+  "licenses": [
+    {
+      "licenseId": "LIC-HJ0001-OLD-WB",
+      "handoverNo": "HJ-0001",
+      "vendorNo": "VEND-HO-OLD-WB",
+      "releaseId": "rel-old-lock-3.4.21",
+      "scope": "workbench",
+      "name": "旧工作台许可",
+      "status": "已领取",
+      "claimedAt": "2026-12-09T18:20:00+08:00",
+      "signals": [
+        { "workstationId": "WS-LEAD-0001", "epoch": "SIG-HJ0001-OLD-WB-20261209", "receivedAt": "2026-12-09T18:21:00+08:00", "source": "领用记录领取" }
+      ]
+    },
+    {
+      "licenseId": "LIC-HJ0001-OLD-ALBUM",
+      "handoverNo": "HJ-0001",
+      "vendorNo": "VEND-HO-OLD-ALBUM",
+      "releaseId": "rel-old-lock-3.4.21",
+      "scope": "album",
+      "name": "旧图册许可",
+      "status": "已领取",
+      "claimedAt": "2026-12-09T18:22:00+08:00",
+      "signals": [
+        { "workstationId": "WS-LEAD-0001", "epoch": "SIG-HJ0001-OLD-ALBUM-20261209", "receivedAt": "2026-12-09T18:23:00+08:00", "source": "领用记录领取" }
+      ]
+    },
+    {
+      "licenseId": "LIC-HJ0001-NEW-WB",
+      "handoverNo": "HJ-0001",
+      "vendorNo": "VEND-HO-NEW-WB",
+      "releaseId": "rel-new-lock-3.5.13",
+      "scope": "workbench",
+      "name": "新工作台许可",
+      "status": "已领取",
+      "claimedAt": "2026-12-10T05:50:00+08:00",
+      "signals": [
+        { "workstationId": "WS-LEAD-0001", "epoch": "SIG-HJ0001-NEW-WB-20261210", "receivedAt": "2026-12-10T05:51:00+08:00", "source": "领用记录领取" }
+      ]
+    },
+    {
+      "licenseId": "LIC-HJ0001-NEW-ALBUM",
+      "handoverNo": "HJ-0001",
+      "vendorNo": "VEND-HO-NEW-ALBUM",
+      "releaseId": "rel-new-lock-3.5.13",
+      "scope": "album",
+      "name": "新图册许可",
+      "status": "已领取",
+      "claimedAt": "2026-12-10T05:52:00+08:00",
+      "signals": [
+        { "workstationId": "WS-LEAD-0001", "epoch": "SIG-HJ0001-NEW-ALBUM-20261210", "receivedAt": "2026-12-10T05:53:00+08:00", "source": "领用记录领取" }
+      ]
+    }
+  ],
+  "entryRecords": [
+    {
+      "entryNo": "ENTR-HO-OLD",
+      "rowId": 6,
+      "entryPath": "/releases/old/index.html",
+      "mountRoute": "/releases/old/desk.html",
+      "firstLoad": "首次加载",
+      "owner": "张三",
+      "note": "HJ-0001 旧发布入口清单：工作台首开、图册首开、点击沿线三阶段",
+      "defaultDispatchId": "DSP-HJ0001-OLD",
+      "selection": {
+        "releaseId": "rel-old-lock-3.4.21",
+        "scopes": ["workbench", "album"],
+        "stages": ["workbench-open", "album-open", "route-click"],
+        "licenseIds": ["LIC-HJ0001-OLD-WB", "LIC-HJ0001-OLD-ALBUM"],
+        "workstationId": "WS-LEAD-0001"
+      }
+    },
+    {
+      "entryNo": "ENTR-HO-NEW",
+      "rowId": 7,
+      "entryPath": "/releases/new/index.html",
+      "mountRoute": "/releases/new/desk.html",
+      "firstLoad": "按需加载",
+      "owner": "李四",
+      "note": "HJ-0001 新发布入口清单：新工作位须自行打开新版图册",
+      "defaultDispatchId": "DSP-HJ0001-NEW",
+      "selection": {
+        "releaseId": "rel-new-lock-3.5.13",
+        "scopes": ["workbench", "album"],
+        "stages": ["workbench-open", "album-open", "route-click"],
+        "licenseIds": ["LIC-HJ0001-NEW-WB", "LIC-HJ0001-NEW-ALBUM"],
+        "workstationId": "WS-LEAD-0001"
+      }
+    }
+  ],
+  "dispatches": [
+    {
+      "id": "DSP-HJ0001-OLD",
+      "handoverNo": "HJ-0001",
+      "entryNo": "ENTR-HO-OLD",
+      "entryRowId": 6,
+      "title": "旧许可在途派发 · 旧发布三阶段真实复查",
+      "selection": {
+        "releaseId": "rel-old-lock-3.4.21",
+        "scopes": ["workbench", "album"],
+        "stages": ["workbench-open", "album-open", "route-click"],
+        "licenseIds": ["LIC-HJ0001-OLD-WB", "LIC-HJ0001-OLD-ALBUM"],
+        "workstationId": "WS-LEAD-0001"
+      },
+      "status": "派发中",
+      "createdAt": "2026-12-10T06:05:00+08:00",
+      "dispatchedBy": "经办人 陈办",
+      "eligibility": {
+        "requireRealRelease": true,
+        "requireMatchingBuildTag": true,
+        "requireOwnWorkstation": true,
+        "requiredStages": ["workbench-open", "album-open", "route-click"]
+      }
+    },
+    {
+      "id": "DSP-HJ0001-NEW",
+      "handoverNo": "HJ-0001",
+      "entryNo": "ENTR-HO-NEW",
+      "entryRowId": 7,
+      "title": "新依赖发布 · 三阶段真实复查",
+      "selection": {
+        "releaseId": "rel-new-lock-3.5.13",
+        "scopes": ["workbench", "album"],
+        "stages": ["workbench-open", "album-open", "route-click"],
+        "licenseIds": ["LIC-HJ0001-NEW-WB", "LIC-HJ0001-NEW-ALBUM"],
+        "workstationId": "WS-LEAD-0001"
+      },
+      "status": "派发中",
+      "createdAt": "2026-12-10T06:10:00+08:00",
+      "dispatchedBy": "经办人 陈办",
+      "eligibility": {
+        "requireRealRelease": true,
+        "requireMatchingBuildTag": true,
+        "requireOwnWorkstation": true,
+        "requiredStages": ["workbench-open", "album-open", "route-click"]
+      }
+    }
+  ],
+  "todos": [],
+  "closures": [],
+  "events": [
+    {
+      "id": "EVT-SEED-DISPATCH-OLD",
+      "type": "dispatch-created",
+      "at": "2026-12-10T06:05:00+08:00",
+      "handoverNo": "HJ-0001",
+      "dispatchId": "DSP-HJ0001-OLD",
+      "workstationId": "WS-LEAD-0001",
+      "source": "seed",
+      "message": "入口清单 ENTR-HO-OLD 派发同一次旧发布真实复查（旧许可在途派发）"
+    },
+    {
+      "id": "EVT-SEED-DISPATCH-NEW",
+      "type": "dispatch-created",
+      "at": "2026-12-10T06:10:00+08:00",
+      "handoverNo": "HJ-0001",
+      "dispatchId": "DSP-HJ0001-NEW",
+      "workstationId": "WS-LEAD-0001",
+      "source": "seed",
+      "message": "入口清单 ENTR-HO-NEW 派发新发布三阶段真实复查"
+    }
+  ]
+}
